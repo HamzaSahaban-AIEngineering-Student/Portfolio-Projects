@@ -67,20 +67,6 @@ string ConvertRecordToLine(sClient Client, string Seperator = "#//#") {
     return stClientRecord;
 }
 
-short ReadMainMenuOptions() {
-    cout << "Choose what do you want to do? [1 to 6]? ";
-    short choice = 0;
-    cin >> choice;
-    return choice;
-}
-
-string ReadClientAccountNumber() {
-    string AccountNumber = "";
-    cout << "\nPlease enter AccountNumber? ";
-    cin >> AccountNumber;
-    return AccountNumber;
-}
-
 vector<sClient> LoadClientsDataFromFile(string FileName) {
     vector<sClient> vClient;
     fstream MyFile;
@@ -96,6 +82,9 @@ vector<sClient> LoadClientsDataFromFile(string FileName) {
     }
     return  vClient;
 }
+
+
+
 
 bool ClientExistsByAccountNumber(string AccountNumber, string FileName) {
     vector<sClient> vClient;
@@ -142,6 +131,14 @@ void GoBackToMainMenu() {
     cin.get();
     ShowMainMenu();
 }
+
+short ReadMainMenuOptions() {
+    cout << "Choose what do you want to do? [1 to 6]? ";
+    short choice = 0;
+    cin >> choice;
+    return choice;
+}
+
 
 void PrintClientRecordLine(sClient Client) {
     cout << "| " << setw(15) << left << Client.AccountNumber;
@@ -194,7 +191,6 @@ void AddNewClient() {
 void AddNewClients() {
     char AddMore = 'Y';
     do {
-        system("clear");
         cout << "Add New Client: \n\n";
         AddNewClient();
         cout << "\nClient Added Successfully, do you want to add more clients Y/N ?";
@@ -204,10 +200,17 @@ void AddNewClients() {
 }
 
 void ShowAddNewClientScreen() {
-    cout << "\n______________________________\n";
+    cout << "\n___________________________________________\n";
     cout << "\tAdd New Client Screen";
-    cout << "\n______________________________\n";
+    cout << "\n___________________________________________\n";
     AddNewClients();
+}
+
+string ReadClientAccountNumber() {
+    string AccountNumber = "";
+    cout << "\nPlease enter AccountNumber? ";
+    cin >> AccountNumber;
+    return AccountNumber;
 }
 
 void PrintClientCard(sClient Client) {
@@ -413,7 +416,6 @@ void ShowMainMenu() {
     cout << "===========================================\n";
     PerformMainMenuOption((enMainMenuOptions)ReadMainMenuOptions());
 }
-
 
 int main() {
     ShowMainMenu();
