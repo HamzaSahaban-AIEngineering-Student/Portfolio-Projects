@@ -501,7 +501,6 @@ void ShowTotalBalances() {
 
 }
 
-
 void PerformTransactionsOption(enMenuOptions TransactionsOption) {
     switch (TransactionsOption) {
         case enTransactionsMenuOptions::eDeposit: {
@@ -617,3 +616,4 @@ int main() {
     std::cin.get();
 
 }
+
