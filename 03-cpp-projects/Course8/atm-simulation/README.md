@@ -33,6 +33,6 @@ cmake --build build
 
 ## Related project
 
-The [Banking System Simulation](../Bank_System_Update_Adding_permissions) covers the staff side of banking, including client records, transactions, and staff permissions.
+The [Banking System Simulation](../Bank_System_Update_Adding_Permitsion) covers the staff side of banking, including client records, transactions, and staff permissions.
 
 Built for Course 8 of Mohammed Abu-Hadhoud's Programming Advices roadmap.
