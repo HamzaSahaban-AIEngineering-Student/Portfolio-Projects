@@ -51,7 +51,8 @@
 #include <vector>
 #include <fstream>
 #include <limits>
-const std::string ClientsFileName = "../src/Clients.txt";
+#include <iomanip>
+const std::string ClientsFileName = "../Clients.txt";
 using namespace std;
 void ShowMainMenu();
 void ShowTransactionsMenu();
@@ -501,7 +502,7 @@ void ShowTotalBalances() {
 
 }
 
-void PerformTransactionsOption(enMenuOptions TransactionsOption) {
+void PerformTransactionsOption(enTransactionsMenuOptions TransactionsOption) {
     switch (TransactionsOption) {
         case enTransactionsMenuOptions::eDeposit: {
             system("clear");
@@ -538,7 +539,7 @@ void ShowTransactionsMenu() {
     cout << "\t[3] Total Balance.\n";
     cout << "\t[4] Main Menu.\n";
     cout << "===========================================\n";
-    PerformTransactionsOption((enMenuOptions)ReadTransactionsMenuOptions());
+    PerformTransactionsOption((enTransactionsMenuOptions)ReadTransactionsMenuOptions());
 }
 
 void ShowEndScreen() {
@@ -616,3 +617,4 @@ int main() {
     std::cin.get();
 
 }
+
